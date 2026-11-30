@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-charcoal-950 text-ivory-100 font-sans antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  @apply bg-copper-500/40 text-ivory-50;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: theme('colors.charcoal.600');
+  border-radius: 8px;
+  border: 2px solid theme('colors.charcoal.950');
+}
+::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.charcoal.500');
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .display-heading {
+    @apply font-display font-light tracking-tight;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.28em] text-copper-400;
+  }
+
+  .surface {
+    @apply bg-charcoal-900/80 border border-charcoal-700/60 backdrop-blur-sm;
+  }
+
+  .surface-elevated {
+    @apply bg-charcoal-850/90 border border-charcoal-600/50 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.7)];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-medium text-ivory-50 transition-all duration-300 hover:bg-emerald-500 hover:shadow-[0_0_32px_-6px_rgba(47,158,114,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal-950 disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-copper {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-copper-500/60 bg-copper-600/15 px-6 py-3 text-sm font-medium text-copper-300 transition-all duration-300 hover:bg-copper-600/30 hover:border-copper-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-400;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-charcoal-600/70 px-5 py-2.5 text-sm font-medium text-ivory-300 transition-all duration-300 hover:border-ivory-400/50 hover:text-ivory-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory-400/50;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border border-charcoal-600/70 bg-charcoal-900/80 px-5 py-3.5 text-sm text-ivory-100 placeholder:text-charcoal-400 transition-colors focus:border-copper-500/70 focus:outline-none;
+  }
+}
+
+/* Fine grain texture overlay for premium depth */
+.texture-grain {
+  position: relative;
+}
+.texture-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Scroll reveal base state (activated by IntersectionObserver hook) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
